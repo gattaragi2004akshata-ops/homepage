@@ -1,0 +1,30 @@
+/* Global Styles */
+/*@import '~bootstrap/scss/bootstrap';*/
+@import 'bootstrap/dist/css/bootstrap.min.css';
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ffc107;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e0a800;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}

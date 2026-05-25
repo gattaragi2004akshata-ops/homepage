@@ -1,0 +1,77 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Welcome to Retail Ordering Website</h1>
+      <p class="hero-subtitle">Order Pizza, Cold Drinks, and Breads seamlessly</p>
+      <button class="btn btn-primary btn-lg shop-now-btn" (click)="navigateToProducts()">
+        <i class="fas fa-shopping-bag me-2"></i>Shop Now
+      </button>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="categories-section py-5">
+    <div class="container">
+      <h2 class="section-title text-center mb-5">Browse by Category</h2>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="category-card" (click)="navigateToCategory(1)">
+            <div class="category-icon">
+              <i class="fas fa-pizza-slice"></i>
+            </div>
+            <h3>Pizza</h3>
+            <p>Delicious pizzas with fresh toppings</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="category-card" (click)="navigateToCategory(2)">
+            <div class="category-icon">
+              <i class="fas fa-glass-cheers"></i>
+            </div>
+            <h3>Cold Drinks</h3>
+            <p>Refreshing beverages for every taste</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="category-card" (click)="navigateToCategory(3)">
+            <div class="category-icon">
+              <i class="fas fa-bread-slice"></i>
+            </div>
+            <h3>Breads</h3>
+            <p>Freshly baked breads and pastries</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products Section -->
+  <section class="featured-products-section py-5 bg-light">
+    <div class="container">
+      <h2 class="section-title text-center mb-5">Featured Products</h2>
+      
+      <div *ngIf="loading" class="text-center">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+
+      <div *ngIf="!loading" class="row">
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4" *ngFor="let product of featuredProducts">
+          <app-product-card 
+            [product]="product" 
+            (addToCart)="addToCart($event)"
+            (viewDetails)="navigateToProductDetails($event)">
+          </app-product-card>
+        </div>
+      </div>
+
+      <div class="text-center mt-4" *ngIf="!loading">
+        <button class="btn btn-outline-primary btn-lg" (click)="navigateToProducts()">
+          View All Products <i class="fas fa-arrow-right ms-2"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>

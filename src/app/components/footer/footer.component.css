@@ -1,0 +1,45 @@
+footer {
+  background-color: #212529 !important;
+}
+
+footer h5 {
+  font-weight: bold;
+  color: #ffc107;
+}
+
+footer a {
+  transition: color 0.3s ease;
+}
+
+footer a:hover {
+  color: #ffc107 !important;
+}
+
+.social-icons a {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.social-icons a:hover {
+  transform: scale(1.2);
+  color: #ffc107 !important;
+}
+
+footer ul li {
+  margin-bottom: 0.5rem;
+}
+
+footer i {
+  color: #ffc107;
+}
+
+hr {
+  border-color: #495057;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  footer .col-md-4 {
+    margin-bottom: 2rem;
+  }
+}

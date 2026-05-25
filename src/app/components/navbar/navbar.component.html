@@ -1,0 +1,49 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/home">
+      <i class="fas fa-shopping-bag me-2"></i>Retail Ordering
+    </a>
+    
+    <button class="navbar-toggler" type="button" (click)="toggleMenu()" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" [class.show]="isMenuOpen" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" (click)="navigateToHome()">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" (click)="navigateToProducts()">Products</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" 
+             data-bs-toggle="dropdown" aria-expanded="false">
+            Categories
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+            <li><a class="dropdown-item" (click)="navigateToCategory(1)">Pizza</a></li>
+            <li><a class="dropdown-item" (click)="navigateToCategory(2)">Cold Drinks</a></li>
+            <li><a class="dropdown-item" (click)="navigateToCategory(3)">Breads</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <form class="d-flex me-3" (ngSubmit)="onSearch()">
+        <input class="form-control me-2" type="search" placeholder="Search products..." 
+               [(ngModel)]="searchQuery" [ngModelOptions]="{standalone: true}" aria-label="Search">
+        <button class="btn btn-outline-light" type="submit">Search</button>
+      </form>
+
+      <div class="cart-icon">
+        <button class="btn btn-light position-relative" (click)="navigateToCart()">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                *ngIf="cartItemCount > 0">
+            {{ cartItemCount }}
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>

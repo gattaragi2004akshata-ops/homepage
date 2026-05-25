@@ -1,0 +1,100 @@
+.product-list-container {
+  min-height: calc(100vh - 200px);
+}
+
+.page-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+}
+
+/* Search and Filter Section */
+.search-filter-section {
+  background-color: #fff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.input-group .form-control {
+  border-radius: 8px 0 0 8px;
+  border: 1px solid #dee2e6;
+}
+
+.input-group .btn {
+  border-radius: 0 8px 8px 0;
+}
+
+.form-select {
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+}
+
+/* Empty Results */
+.text-muted {
+  color: #6c757d !important;
+}
+
+/* Pagination */
+.pagination-section {
+  margin-top: 2rem;
+}
+
+.pagination .page-link {
+  color: #333;
+  border: 1px solid #dee2e6;
+  margin: 0 0.25rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.pagination .page-link:hover {
+  background-color: #ffc107;
+  border-color: #ffc107;
+  color: #000;
+}
+
+.pagination .page-item.active .page-link {
+  background-color: #ffc107;
+  border-color: #ffc107;
+  color: #000;
+}
+
+.pagination .page-item.disabled .page-link {
+  color: #6c757d;
+  pointer-events: none;
+  background-color: #fff;
+  border-color: #dee2e6;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .search-filter-section {
+    padding: 1rem;
+  }
+
+  .pagination .page-link {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .page-title {
+    font-size: 1.8rem;
+  }
+
+  .search-filter-section .row > div {
+    margin-bottom: 1rem;
+  }
+
+  .pagination .page-link {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+  }
+}
